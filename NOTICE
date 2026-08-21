@@ -1,0 +1,32 @@
+Hearth — what the licence covers
+================================
+
+The MIT licence in LICENSE covers the server and the web interface in this
+repository, and nothing else.
+
+The language model
+------------------
+
+It does not cover the model. The GGUF weights this server loads are NVIDIA's
+Nemotron-3-Nano-4B, released under the NVIDIA Open Model License:
+
+  https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
+
+The weights are not distributed here. Download them yourself and point
+NEMO_MODEL at the file.
+
+Third-party components
+----------------------
+
+None of these are redistributed here — the first three are fetched from a CDN
+by the browser at runtime, the rest are ordinary dependencies.
+
+  marked             MIT                      https://github.com/markedjs/marked
+  DOMPurify          Apache-2.0 / MPL-2.0     https://github.com/cure53/DOMPurify
+  highlight.js       BSD-3-Clause             https://github.com/highlightjs/highlight.js
+  Flask              BSD-3-Clause             https://flask.palletsprojects.com
+  flask-cors         MIT                      https://github.com/corydolphin/flask-cors
+  llama-cpp-python   MIT                      https://github.com/abetlen/llama-cpp-python
+  ddgs               MIT     (optional)       https://github.com/deedy5/ddgs
+  pypdf              BSD-3-Clause (optional)  https://github.com/py-pdf/pypdf
+  trafilatura        Apache-2.0   (optional)  https://github.com/adbar/trafilatura

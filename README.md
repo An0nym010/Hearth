@@ -148,4 +148,5 @@ its own. Not affiliated with or endorsed by any of them.
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE). The model weights are not covered by it.
+MIT — see [LICENSE](LICENSE). It covers the server and the interface only;
+[NOTICE](NOTICE) spells out what it does not cover, including the model weights.
