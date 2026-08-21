@@ -1,0 +1,24 @@
+# Model weights — 2.8 GB, far over GitHub's 100 MB file limit, and NVIDIA's
+# to distribute. Get it from Hugging Face instead (see the README).
+*.gguf
+*.bin
+*.safetensors
+
+# Upstream Hugging Face repo files, not part of this app
+MODEL_CARD.md
+.gitattributes
+.cache/
+
+# Runtime and local state
+chats/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

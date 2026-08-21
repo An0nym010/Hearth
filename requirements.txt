@@ -1,0 +1,9 @@
+# Core
+flask>=3.0
+flask-cors>=4.0
+llama-cpp-python>=0.3.0        # CPU build; see the README for CUDA wheels
+
+# Optional, each unlocks one feature
+ddgs>=9.0                      # web search mode (search works without it, badly)
+pypdf>=4.0                     # PDF attachments
+trafilatura>=1.6               # cleaner article text from fetched pages
