@@ -86,11 +86,18 @@ Every setting is an environment variable, all optional:
 | `NEMO_GPU_LAYERS` | `0` | `-1` offloads everything to the GPU |
 | `NEMO_HOST` / `NEMO_PORT` | `127.0.0.1` / `5000` | bind address |
 | `NEMO_THINK_BUDGET` | `2048` | reasoning cap before an answer is forced |
+| `NEMO_THINK_ON` / `NEMO_THINK_OFF` | `/think` / `/no_think` | directives this model family uses to switch reasoning on and off |
+| `NEMO_CHAT_FORMAT` | auto-detect | override the chat template, e.g. `chatml` |
+| `NEMO_FLASH_ATTN` | `1` | flash attention, dropped automatically if the build rejects it |
 | `NEMO_SEARCH_RESULTS` | `5` | default sites per search |
 | `NEMO_MAX_SEARCH_RESULTS` | `50` | ceiling one request may ask for |
 | `NEMO_SEARCH_PROVIDER` | `auto` | `ddgs`, `searxng`, `tavily`, `brave`, `ddg_html` |
 | `NEMO_SEARXNG_URL` / `TAVILY_API_KEY` / `BRAVE_API_KEY` | — | search back ends |
+| `NEMO_SEARCH_CHARS` | `2500` | characters kept per fetched page |
+| `NEMO_FETCH_TIMEOUT` | `8` | seconds to wait for one page |
+| `NEMO_ALLOW_PRIVATE_FETCH` | `0` | `1` lets fetched pages resolve to private addresses |
 | `NEMO_MAX_UPLOAD` | `16777216` | upload ceiling for `/extract` |
+| `NEMO_MAX_EXTRACT_CHARS` | `200000` | characters kept from one uploaded document |
 | `NEMO_CORS_ORIGINS` | loopback only | extra browser origins |
 | `NEMO_NO_BROWSER` | `0` | `1` stops it opening a browser tab |
 
@@ -106,7 +113,13 @@ Every setting is an environment variable, all optional:
 | `GET /models`, `POST /load_model` | list and hot-swap GGUF files |
 | `POST /extract` | upload → plain text (txt, code, html, docx, pdf) |
 | `GET/POST /server_chats` | chats saved on disk as JSON |
-| `GET /capabilities`, `/info`, `/stats` | what this server supports |
+| `GET /server_chats/<id>` | read or `DELETE` one saved chat |
+| `POST /search` | run a web search without generating |
+| `POST /save_chat`, `GET /list_chats` | the older markdown chat dump |
+| `GET /history` | server-side history for clients that don't send their own |
+| `GET /presets` | the sampling presets, as JSON |
+| `GET /v1/models` | OpenAI-compatible model list |
+| `GET /capabilities`, `/info`, `/stats` | what this server supports, and how it is doing |
 
 ## Security notes
 
